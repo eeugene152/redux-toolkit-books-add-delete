@@ -1,0 +1,20 @@
+.book-item {
+  display: flex;
+  justify-content: space-between;
+  margin-inline: 20px;
+}
+
+.book-delete-button {
+  background-color: #8a2be2;
+  cursor: pointer;
+  outline: none;
+  border-radius: 100px;
+  height: 40px;
+  padding-inline: 20px;
+  color: aliceblue;
+}
+
+.book-title {
+  display: flex;
+  align-items: center;
+}

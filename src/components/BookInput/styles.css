@@ -1,0 +1,27 @@
+.new-book-form {
+  width: 100%;
+  margin-bottom: 30px;
+  display: flex;
+  gap: 30px;
+  font-size: 18px;
+  font-weight: 500;
+  color: #f0f8ff;
+}
+
+.title-book-input {
+  width: 30vw;
+  padding-left: 20px;
+}
+
+.new-book-submit-button {
+  width: 20vw;
+  cursor: pointer;
+  outline: none;
+}
+
+.title-book-input, .new-book-submit-button {
+  border-radius: calc(0.5*100px);
+  border: 3px solid blue;
+  background-color: #6495ed;
+  line-height: 1.8rem;
+}
