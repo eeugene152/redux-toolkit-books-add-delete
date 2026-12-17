@@ -1,0 +1,621 @@
+PROJECT EXPORT REPORT
+===========================================
+Path: d:\УЧЕБА\Проекты2025\reducer-redux-pojects\redux-toolkit-books-add-delete
+Date: 12/17/2026, 5:19:27 PM
+===========================================
+
+######### File: eslint.config.js #########
+import js from '@eslint/js'
+import globals from 'globals'
+import reactHooks from 'eslint-plugin-react-hooks'
+import reactRefresh from 'eslint-plugin-react-refresh'
+import tseslint from 'typescript-eslint'
+import { defineConfig, globalIgnores } from 'eslint/config'
+
+export default defineConfig([
+  globalIgnores(['dist']),
+  {
+    files: ['**/*.{ts,tsx}'],
+    extends: [
+      js.configs.recommended,
+      tseslint.configs.recommended,
+      reactHooks.configs.flat.recommended,
+      reactRefresh.configs.vite,
+    ],
+    languageOptions: {
+      globals: globals.browser,
+    },
+  },
+])
+
+
+######### File: index.html #########
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>reducer-books-add-delete</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+
+
+######### File: package.json #########
+{
+  "name": "reducer-books-add-delete",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "lint": "eslint .",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@reduxjs/toolkit": "^2.16.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-redux": "^9.3.1"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/devtools": "^0.9.2",
+    "@vitejs/devtools-rolldown": "^0.9.2",
+    "@vitejs/devtools-vite": "^0.9.2",
+    "@vitejs/plugin-react": "^6.3.1",
+    "eslint": "^10.17.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "eslint-plugin-react-refresh": "^0.5.8",
+    "globals": "^17.15.0",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.75.0",
+    "vite": "^8.4.3"
+  }
+}
+
+
+######### File: README.md #########
+<h1 align="center">Hi there, I'm <a href="https://github.com/eeugene152/" target="_blank">Eugene Emelkhovsky</a> 
+<img src="https://github.com/blackcater/blackcater/raw/main/images/Hi.gif" height="32"/></h1>
+<h3 align="center">Front learner from Russia 🇷🇺</h3>
+
+
+#### мини проект предназначен для тренировки
+
+- вообще создания минипроектов в целом `)))`
+- тренировка азов redux-toolkit
+
+дальше посмотрим
+первая часть - тоже самое но с редьюсерами тут -
+### [на GitHub](https://github.com/eeugene152/reducer-books-add-delete)
+вторая часть - тоже самое но с обычным redux тут -
+### [на GitHub](https://github.com/eeugene152/redux-books-add-delete)
+
+
+#### шаги изменения
+
+- пакеты @reduxjs/toolkit и react-redux уже установлены (т.к. перерабатываю предыдущую версию на redux). если нет - установить
+- создаем слайс (в services/slices). createSlice - объединяет начальное состояние, редьюсеры и генераторы экшенов в одном месте.
+- туда же перекидываем изначальный список. только делаем его не списком а частью объекта. и используем при создании слайса.
+- не забываем экспортировать экшены и редьюсеры
+- в хранилище соответственно подтягиваем редьюсеры из созданного слайса
+- в инпуте переделываем dispatch - убираем старые экшены, импортируем и добавляем новые. там используем созданный объект.
+- в айтемах также убираем старый экшен delete_book и импортируем и прописываем новый в dispatch, используя id.
+- в booklist - обратить внимание, что map надо применять не к объекту (мы меняли список на объект со списком внутри), а к части объекта - где лежит список книг.
+
+дополняем "фишками"
+- текущее присвоение id идет черз доп функцию getRandomId, что не есть хорошо.
+Да и bookInput имеет "знание" про id - он "собирает" объект книги, включая id сам.
+Используем `prepare`, а также функцию `nanoid()`.
+Добавляем в slice.addbook подготовитель prepare, который формирует полный payload. За id будет отвечать nanoid.
+выбрасываем генератор id. В изначальном списке генерацию id меняем на nanoid. Только не забываем, что nanoid - это строковое значение. поэтому в модели и в обоих редьюсерах параметры id тоже надо заменить на строковые.
+ну и убираем формирование объекта книги в bookinput. передаем в dispatch(addbook(title)) только название книги
+
+
+
+
+# Авторство:
+
+- GitHub: [@eeugene152](https://github.com/eeugene152/)
+- Telegram: [@eemelkhovsky](https://t.me/eemelkhovsky/)
+
+---
+
+_Проект выполнен в учебных целях._
+
+
+######### File: settings.json #########
+{
+  "extensions": {
+    ".txt": true,
+    ".js": true,
+    ".ts": true,
+    ".jsx": true,
+    ".tsx": true,
+    ".json": true,
+    ".css": true,
+    ".scss": true,
+    ".html": true,
+    ".xml": true,
+    ".md": true,
+    ".py": true,
+    ".java": true,
+    ".cpp": true,
+    ".h": true,
+    ".c": true,
+    ".cs": true,
+    ".php": true,
+    ".rb": true,
+    ".go": true,
+    ".rs": true,
+    ".sql": true,
+    ".yaml": true,
+    ".yml": true,
+    ".sh": true,
+    ".bat": true,
+    ".ps1": true,
+    ".gradle": true,
+    ".properties": true,
+    ".ini": true,
+    ".cfg": true,
+    ".conf": true,
+    ".vue": true,
+    ".svelte": true
+  },
+  "ignorePatterns": [
+    "node_modules",
+    "build",
+    "dist",
+    "out",
+    "bin",
+    ".git",
+    ".vscode",
+    ".idea",
+    ".gradle",
+    "gradle",
+    "generated",
+    "logs",
+    "crash-reports",
+    ".metadata",
+    ".settings",
+    "eclipse"
+  ],
+  "ignoreFiles": [
+    "package-lock.json",
+    "gradlew",
+    "gradlew.bat",
+    "gradle-wrapper.jar",
+    "gradle-wrapper.properties",
+    ".DS_Store",
+    "Thumbs.db",
+    ".project",
+    ".classpath",
+    ".factorypath",
+    "CREDITS.txt",
+    "LICENSE.txt",
+    "README.txt",
+    "changelog.txt"
+  ],
+  "ignoreExtensions": [
+    ".iml",
+    ".ipr",
+    ".iws",
+    ".class",
+    ".jar",
+    ".log",
+    ".bak",
+    ".svg",
+    ".png",
+    ".jpg",
+    ".jpeg",
+    ".gif",
+    ".ico",
+    ".mp3",
+    ".wav",
+    ".ogg",
+    ".mp4",
+    ".avi",
+    ".mov",
+    ".exe",
+    ".dll",
+    ".so",
+    ".dylib",
+    ".zip",
+    ".rar",
+    ".7z",
+    ".tar",
+    ".gz"
+  ]
+}
+
+######### File: src\app\index.tsx #########
+import './styles.css';
+import { BookInput } from '../components/BookInput/BookInput';
+import { BookList } from '../components/BookList/BookList';
+
+
+export const App = () => {
+  return (
+    <div className='container'>
+      <div className='main-block'>
+        <BookInput />
+        <BookList />
+      </div>
+    </div>
+  )
+}
+
+######### File: src\app\styles.css #########
+/* Отключаем браузерные дефолтные стили для всех элементов */
+html,
+div,
+form,
+button,
+input,
+ul,
+li,
+::placeholder {
+	margin: 0;
+	padding: 0;
+	font: inherit;
+	font-size: 18px;
+  color: inherit;
+	vertical-align: baseline;
+	border: 0;
+}
+ul {
+  list-style: none;
+}
+
+
+.container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  max-inline-size: 600px;
+  margin: 0 auto;
+}
+
+.main-block {
+  width: 100%;
+  padding: 10rem 20px 10rem;
+}
+
+######### File: src\components\BookInput\BookInput.tsx #########
+import { useState } from 'react';
+import type { SubmitEvent, ChangeEvent } from 'react';
+import { addBook } from '../../services/slices/bookSlice';
+import { useAppDispatch } from '../../services/hooks';
+import'./styles.css';
+
+
+export const BookInput = () => {
+  const [bookTitle, setBookTitle] = useState<string>(''); // это свое состояние формы
+  const dispatch = useAppDispatch();
+
+  // обновление локального текста инпута (символ за символом)
+  const onInputChange = (e: ChangeEvent<HTMLInputElement>) => {
+    setBookTitle(e.target.value);
+  };
+
+  const onAddBook = (e: SubmitEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    if(bookTitle.trim() !== '') {
+      setBookTitle('') // очищаем форму перед отправкой
+      dispatch(addBook(bookTitle));
+    }
+  }
+  return (
+    <form onSubmit={onAddBook} className='new-book-form'>
+      <input
+        type='text'
+        className='title-book-input'
+        placeholder='введите название книги ...'
+        onChange={onInputChange}
+        value={bookTitle}
+      />
+      <button type='submit' className='new-book-submit-button'>
+        добавить книгу
+      </button>
+    </form>
+  )
+}
+
+######### File: src\components\BookInput\styles.css #########
+.new-book-form {
+  width: 100%;
+  margin-bottom: 30px;
+  display: flex;
+  gap: 30px;
+  font-size: 18px;
+  font-weight: 500;
+  color: #f0f8ff;
+}
+
+.title-book-input {
+  width: 30vw;
+  padding-left: 20px;
+}
+
+.new-book-submit-button {
+  width: 20vw;
+  cursor: pointer;
+  outline: none;
+}
+
+.title-book-input, .new-book-submit-button {
+  border-radius: calc(0.5*100px);
+  border: 3px solid blue;
+  background-color: #6495ed;
+  line-height: 1.8rem;
+}
+
+######### File: src\components\BookItem\BookItem.tsx #########
+import './styles.css'
+import type { BookModel } from '../../models/BookModel';
+import { deleteBook } from '../../services/slices/bookSlice';
+import { useAppDispatch } from '../../services/hooks';
+
+
+interface BookItemProps {
+  book: BookModel,
+}
+
+export const BookItem = ({ book }: BookItemProps) => {
+  const { id, title } = book;
+  const dispatch = useAppDispatch();
+
+  const onDeleteBook = () => {
+    dispatch(deleteBook(id))
+  }
+
+  return (
+    <li className='book-item'>
+      <div className='book-title'>
+        {id} {title}
+      </div>
+      <button className='book-delete-button' onClick={onDeleteBook}>
+        удалить книгу
+      </button>
+    </li>
+  )
+}
+
+######### File: src\components\BookItem\styles.css #########
+.book-item {
+  display: flex;
+  justify-content: space-between;
+  margin-inline: 20px;
+}
+
+.book-delete-button {
+  background-color: #8a2be2;
+  cursor: pointer;
+  outline: none;
+  border-radius: 100px;
+  height: 40px;
+  padding-inline: 20px;
+  color: aliceblue;
+}
+
+.book-title {
+  display: flex;
+  align-items: center;
+}
+
+######### File: src\components\BookList\BookList.tsx #########
+import './styles.css'
+import { BookItem } from '../BookItem/BookItem';
+import type { BookModel } from '../../models/BookModel';
+import { useAppSelector } from '../../services/hooks';
+
+
+export const BookList = () => {
+  const books = useAppSelector((state) => state.booksSt)
+  return (
+    <ul className='book-list'>
+      { books.booksArr.map((book: BookModel) =>
+        <BookItem
+          key={book.id}
+          book={book}
+        />
+      ) }
+    </ul>
+  )
+}
+
+######### File: src\components\BookList\styles.css #########
+.book-list {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 2rem;
+  
+}
+
+######### File: src\main.tsx #########
+import { StrictMode } from 'react'
+import { createRoot } from 'react-dom/client'
+import { App } from './app'
+import { Provider } from 'react-redux'
+import { store } from './services/store'
+
+createRoot(document.getElementById('root')!).render(
+  <StrictMode>
+    <Provider store={store}>
+      <App />
+    </Provider>
+  </StrictMode>,
+)
+
+
+######### File: src\models\BookModel.ts #########
+export interface BookModel {
+  id: string,
+  title: string
+}
+
+######### File: src\services\hooks.ts #########
+import type { store } from './store';
+import {
+     useDispatch as dispatchHook,
+     useSelector as selectorHook
+} from 'react-redux';
+
+
+export type RootState = ReturnType<typeof store.getState>;
+export type AppDispatch = typeof store.dispatch;
+
+export const useAppDispatch = dispatchHook.withTypes<AppDispatch>();
+export const useAppSelector = selectorHook.withTypes<RootState>();
+
+######### File: src\services\slices\bookSlice.ts #########
+import { createSlice, nanoid, type PayloadAction } from '@reduxjs/toolkit';
+import type { BookModel } from '../../models/BookModel';
+
+type TBooksState = {
+  booksArr: Array<BookModel>;
+};
+
+const initialState: TBooksState = {
+  booksArr: [
+    {
+      id: nanoid(),
+      title: 'а зори здесь тихие'
+    },
+    {
+      id: nanoid(),
+      title: 'преступление и наказание'
+    },
+    {
+      id: nanoid(),
+      title: 'доктор живаго'
+    },
+  ]
+};
+
+const bookSlice = createSlice({
+  name: 'book',
+  initialState,
+  reducers: {
+    addBook: {
+      reducer: (state, action: PayloadAction<BookModel>) => {
+        state.booksArr.push(action.payload);
+      },
+      prepare: (title: string) => {
+        return {
+          id: nanoid(),
+          title
+        }
+      }
+    },
+    deleteBook: (state, action: PayloadAction<string>) => {
+      state.booksArr = state.booksArr.filter(book => book.id !== action.payload)
+    }
+  }
+});
+
+export const { addBook, deleteBook } = bookSlice.actions;
+export const bookReducer = bookSlice.reducer;
+
+######### File: src\services\store.ts #########
+import { configureStore } from '@reduxjs/toolkit';
+import { bookReducer } from './slices/bookSlice';
+
+
+export const store = configureStore({
+  reducer: {
+    booksSt: bookReducer,
+  },
+});
+
+
+######### File: tsconfig.app.json #########
+{
+  "compilerOptions": {
+    "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.app.tsbuildinfo",
+    "target": "es2023",
+    "lib": ["ES2023", "DOM"],
+    "module": "esnext",
+    "types": ["vite/client"],
+    "allowArbitraryExtensions": true,
+    "skipLibCheck": true,
+
+    /* Bundler mode */
+    "moduleResolution": "bundler",
+    "allowImportingTsExtensions": true,
+    "verbatimModuleSyntax": true,
+    "moduleDetection": "force",
+    "noEmit": true,
+    "jsx": "react-jsx",
+
+    /* Linting */
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "erasableSyntaxOnly": true,
+    "noFallthroughCasesInSwitch": true
+  },
+  "include": ["src"]
+}
+
+
+######### File: tsconfig.json #########
+{
+  "files": [],
+  "references": [
+    { "path": "./tsconfig.app.json" },
+    { "path": "./tsconfig.node.json" }
+  ]
+}
+
+
+######### File: tsconfig.node.json #########
+{
+  "compilerOptions": {
+    "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.node.tsbuildinfo",
+    "target": "es2023",
+    "lib": ["ES2023"],
+    "types": ["node"],
+    "skipLibCheck": true,
+
+    /* Bundler mode */
+    "module": "nodenext",
+    "allowImportingTsExtensions": true,
+    "verbatimModuleSyntax": true,
+    "moduleDetection": "force",
+    "noEmit": true,
+
+    /* Linting */
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "erasableSyntaxOnly": true,
+    "noFallthroughCasesInSwitch": true
+  },
+  "include": ["vite.config.ts"]
+}
+
+
+######### File: vite.config.ts #########
+import react from '@vitejs/plugin-react'
+import { defineConfig } from 'vite'
+
+// https://vite.dev/config/
+export default defineConfig({
+  devtools: {
+    // Remove this `apply` property to enable devtools for build as well
+    apply: 'serve',
+  },
+  plugins: [react()],
+})
+
+

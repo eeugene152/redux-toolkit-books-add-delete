@@ -9,7 +9,7 @@ interface BookItemProps {
 }
 
 export const BookItem = ({ book }: BookItemProps) => {
-  const { id, title } = book;
+  const { id, ...bookInfo } = book;
   const dispatch = useAppDispatch();
 
   const onDeleteBook = () => {
@@ -19,7 +19,9 @@ export const BookItem = ({ book }: BookItemProps) => {
   return (
     <li className='book-item'>
       <div className='book-title'>
-        {title}
+        {Object.values(bookInfo).map((value, index) => (
+          <span key={index}>{value}</span>
+        ))}
       </div>
       <button className='book-delete-button' onClick={onDeleteBook}>
         удалить книгу

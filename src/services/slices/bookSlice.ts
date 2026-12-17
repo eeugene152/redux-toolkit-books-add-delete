@@ -1,37 +1,47 @@
-import { createSlice, type PayloadAction } from '@reduxjs/toolkit';
+import { createSlice, nanoid, type PayloadAction } from '@reduxjs/toolkit';
 import type { BookModel } from '../../models/BookModel';
-import { getRandomInt } from '../../utils/getRandomInt';
-
 
 type TBooksState = {
   booksArr: Array<BookModel>;
 };
 
 const initialState: TBooksState = {
-  booksArr: [ // лучше назвать initialState
+  booksArr: [
     {
-      id: getRandomInt(),
+      id: nanoid(),
       title: 'а зори здесь тихие'
     },
     {
-      id: getRandomInt(),
+      id: nanoid(),
       title: 'преступление и наказание'
     },
     {
-      id: getRandomInt(),
+      id: nanoid(),
       title: 'доктор живаго'
     },
   ]
 };
 
+type BookDataNoId = Omit<BookModel, 'id'>;
+
 const bookSlice = createSlice({
   name: 'book',
   initialState,
   reducers: {
-    addBook: (state, action: PayloadAction<BookModel>) => {
-      state.booksArr.push(action.payload);
+    addBook: {
+      reducer: (state, action: PayloadAction<BookModel>) => {
+        state.booksArr.push(action.payload);
+      },
+      prepare: (bookData: BookDataNoId) => {
+        return {
+          payload: {
+            ...bookData, // перенесет все новые поля
+            id: nanoid(), // добавляем id
+          }
+        }
+      }
     },
-    deleteBook: (state, action: PayloadAction<number>) => {
+    deleteBook: (state, action: PayloadAction<string>) => {
       state.booksArr = state.booksArr.filter(book => book.id !== action.payload)
     }
   }
