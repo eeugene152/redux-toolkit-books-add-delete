@@ -1,9 +1,10 @@
-import { configureStore } from '@reduxjs/toolkit';
-import { bookReducer } from './slices/bookSlice';
+import { combineSlices, configureStore } from '@reduxjs/toolkit';
+import { bookSlice } from './slices/bookSlice';
 
+
+// combineSlices сам возьмёт имя 'book' из bookSlice.name и соберёт корневой редьюсер
+const rootReducer = combineSlices(bookSlice)
 
 export const store = configureStore({
-  reducer: {
-    booksSt: bookReducer,
-  },
+  reducer: rootReducer,
 });

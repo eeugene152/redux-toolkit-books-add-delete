@@ -24,7 +24,7 @@ const initialState: TBooksState = {
 
 type BookDataNoId = Omit<BookModel, 'id'>;
 
-const bookSlice = createSlice({
+export const bookSlice = createSlice({
   name: 'book',
   initialState,
   reducers: {
@@ -44,8 +44,12 @@ const bookSlice = createSlice({
     deleteBook: (state, action: PayloadAction<string>) => {
       state.booksArr = state.booksArr.filter(book => book.id !== action.payload)
     }
+  },
+  selectors: {
+    getBooks: (state) => state.booksArr
   }
 });
 
 export const { addBook, deleteBook } = bookSlice.actions;
 export const bookReducer = bookSlice.reducer;
+export const { getBooks } = bookSlice.selectors;

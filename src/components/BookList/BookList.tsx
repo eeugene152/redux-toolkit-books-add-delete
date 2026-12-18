@@ -2,13 +2,14 @@ import './styles.css'
 import { BookItem } from '../BookItem/BookItem';
 import type { BookModel } from '../../models/BookModel';
 import { useAppSelector } from '../../services/hooks';
+import { getBooks } from '../../services/slices/bookSlice';
 
 
 export const BookList = () => {
-  const books = useAppSelector((state) => state.booksSt)
+  const books = useAppSelector(getBooks)
   return (
     <ul className='book-list'>
-      { books.booksArr.map((book: BookModel) =>
+      { books.map((book: BookModel) =>
         <BookItem
           key={book.id}
           book={book}
